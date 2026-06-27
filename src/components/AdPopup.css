@@ -1,0 +1,240 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   AdPopup.css  —  Styles for the promotional advertisement popup
+   Brand palette: navy #1D2740 · sky-blue #0FB4F5 · orange #ff7600
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Design tokens ────────────────────────────────────────────────────────── */
+:root {
+  --ad-navy:       #1D2740;
+  --ad-blue:       #0FB4F5;
+  --ad-orange:     #ff7600;
+  --ad-gold:       #f5c842;
+  --ad-radius:     20px;
+  --ad-shadow:
+    0 32px 80px rgba(0, 0, 0, 0.45),
+    0 8px  24px rgba(0, 0, 0, 0.25);
+  --ad-z:          1200;   /* above Navbar (z-50 ≈ 50) and CustomizeModal (z-[1100]) */
+}
+
+/* ── Backdrop ─────────────────────────────────────────────────────────────── */
+.ad-popup-backdrop {
+  position:        fixed;
+  inset:           0;
+  z-index:         var(--ad-z);
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  padding:         16px;
+  background:      rgba(10, 15, 30, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
+  /* Fade-in */
+  animation: ad-fade-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ad-popup-backdrop--out {
+  animation: ad-fade-out 220ms ease forwards;
+}
+
+/* ── Card ─────────────────────────────────────────────────────────────────── */
+.ad-popup-card {
+  position:         relative;
+  width:            100%;
+  max-width:        440px;
+  max-height:       92dvh;
+  display:          flex;
+  flex-direction:   column;
+  border-radius:    var(--ad-radius);
+  overflow:         hidden;
+  box-shadow:       var(--ad-shadow);
+  background:       var(--ad-navy);
+
+  /* Subtle top gradient border effect */
+  outline:          2px solid rgba(15, 180, 245, 0.25);
+  outline-offset:   -2px;
+
+  /* Scale + fade-in */
+  animation: ad-card-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ad-popup-card--out {
+  animation: ad-card-out 200ms ease forwards;
+}
+
+/* ── Close button ─────────────────────────────────────────────────────────── */
+.ad-popup-close {
+  position:         absolute;
+  top:              12px;
+  right:            12px;
+  z-index:          10;
+  width:            36px;
+  height:           36px;
+  border-radius:    50%;
+  border:           none;
+  cursor:           pointer;
+  font-size:        20px;
+  line-height:      1;
+  display:          flex;
+  align-items:      center;
+  justify-content:  center;
+
+  /* Glass-style button */
+  background:       rgba(255, 255, 255, 0.92);
+  color:            var(--ad-navy);
+  box-shadow:       0 2px 12px rgba(0, 0, 0, 0.30);
+  transition:
+    background  0.18s ease,
+    color       0.18s ease,
+    transform   0.18s ease,
+    box-shadow  0.18s ease;
+}
+
+.ad-popup-close:hover {
+  background:  var(--ad-orange);
+  color:       #fff;
+  transform:   scale(1.12);
+  box-shadow:  0 4px 18px rgba(255, 118, 0, 0.45);
+}
+
+.ad-popup-close:focus-visible {
+  outline:        3px solid var(--ad-blue);
+  outline-offset: 2px;
+}
+
+/* ── Image wrapper ────────────────────────────────────────────────────────── */
+.ad-popup-image-wrap {
+  width:     100%;
+  flex:      1 1 auto;
+  overflow:  hidden;
+  /* Preserve a nice aspect ratio while clamping tall images on small screens */
+  max-height: calc(92dvh - 64px);
+}
+
+.ad-popup-image {
+  width:       100%;
+  height:      100%;
+  object-fit:  cover;
+  object-position: center;
+  display:     block;
+  /* Prevent the image from being dragged */
+  user-select: none;
+}
+
+/* ── Footer / CTA strip ───────────────────────────────────────────────────── */
+.ad-popup-footer {
+  display:          flex;
+  align-items:      center;
+  justify-content:  space-between;
+  gap:              12px;
+  padding:          14px 20px;
+
+  /* Gradient bar echoing brand colours */
+  background: linear-gradient(
+    135deg,
+    var(--ad-navy)  0%,
+    #0d1f3a         60%,
+    rgba(15,180,245,0.12) 100%
+  );
+  border-top: 1px solid rgba(15, 180, 245, 0.18);
+}
+
+.ad-popup-brand {
+  font-family:  "Playfair Display", serif;
+  font-size:    13px;
+  font-weight:  600;
+  color:        var(--ad-gold);
+  letter-spacing: 0.02em;
+  white-space:  nowrap;
+  overflow:     hidden;
+  text-overflow: ellipsis;
+}
+
+.ad-popup-cta {
+  flex-shrink:    0;
+  padding:        8px 20px;
+  border-radius:  999px;
+  border:         none;
+  cursor:         pointer;
+  font-family:    "Poppins", sans-serif;
+  font-size:      13px;
+  font-weight:    600;
+  letter-spacing: 0.04em;
+  color:          #fff;
+  background:     linear-gradient(135deg, var(--ad-blue) 0%, var(--ad-orange) 100%);
+  box-shadow:     0 4px 14px rgba(15, 180, 245, 0.35);
+  transition:
+    transform   0.18s ease,
+    box-shadow  0.18s ease,
+    opacity     0.18s ease;
+}
+
+.ad-popup-cta:hover {
+  transform:  translateY(-2px) scale(1.04);
+  box-shadow: 0 6px 22px rgba(255, 118, 0, 0.45);
+}
+
+.ad-popup-cta:focus-visible {
+  outline:        3px solid var(--ad-gold);
+  outline-offset: 2px;
+}
+
+/* ── Keyframes ────────────────────────────────────────────────────────────── */
+@keyframes ad-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes ad-fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@keyframes ad-card-in {
+  from {
+    opacity:   0;
+    transform: scale(0.88) translateY(24px);
+  }
+  to {
+    opacity:   1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes ad-card-out {
+  from {
+    opacity:   1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity:   0;
+    transform: scale(0.92) translateY(16px);
+  }
+}
+
+/* ── Responsive tweaks ────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .ad-popup-card {
+    max-width:    100%;
+    border-radius: 16px;
+  }
+
+  .ad-popup-brand {
+    font-size: 11px;
+  }
+
+  .ad-popup-cta {
+    font-size: 12px;
+    padding:   7px 16px;
+  }
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .ad-popup-backdrop,
+  .ad-popup-backdrop--out,
+  .ad-popup-card,
+  .ad-popup-card--out {
+    animation: none;
+  }
+}
